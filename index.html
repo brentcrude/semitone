@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Semitone — a daily music puzzle</title>
+    <meta
+      name="description"
+      content="Six short music puzzles, a new set every day: intonation, excerpt, chords, trivia, rhythm tap and tempo."
+    />
+    <meta name="theme-color" content="#0B0A0F" />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem("semitone.theme");
+          if (saved !== "light" && saved !== "dark") {
+            saved =
+              window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches
+                ? "light"
+                : "dark";
+          }
+          document.documentElement.dataset.theme = saved;
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute("content", saved === "light" ? "#F4EDE4" : "#0B0A0F");
+        } catch (error) {}
+      })();
+    </script>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="vignette" aria-hidden="true"></div>
+    <main id="app" class="app"></main>
+    <script type="module" src="js/app.js"></script>
+  </body>
+</html>
