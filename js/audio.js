@@ -238,16 +238,22 @@ export function playChord(midis, at = 0, dur = 1.5, options = {}) {
   });
 }
 
-// Plays a library piece and returns its duration in seconds.
+// Plays a library tune and returns its length in seconds.
+// `beats` limits the clip to the opening, so the guess can grow bit by bit.
 export function playPiece(piece, at = 0, options = {}) {
   const bpm = options.bpm || 94;
   const beat = 60 / bpm;
+  const limit = options.beats || Infinity;
   let cursor = 0;
   for (const note of piece.notes) {
     const dur = note.beats * beat;
-    const midi = degreeToMidi(piece.root, piece.mode, note.deg);
-    playNote(midi, at + cursor, Math.max(0.14, dur * 0.92), { gain: 0.27 });
+    if (cursor >= limit) break;
+    const midi =
+      typeof note.midi === "number" ? note.midi : degreeToMidi(piece.root, piece.mode, note.deg);
+    if (midi !== null && midi !== undefined) {
+      playNote(midi, at + cursor, Math.max(0.14, dur * 0.92), { gain: 0.27 });
+    }
     cursor += dur;
   }
-  return cursor;
+  return Math.min(cursor, limit === Infinity ? cursor : limit * beat);
 }
